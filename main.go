@@ -222,8 +222,7 @@ func pushMarkdownToRepo(markdown string) error {
 	repoReq, err := http.NewRequest("GET", readmeFileURL, nil)
 
 	if err != nil {
-		fmt.Errorf("pushMarkdownToRepo  %w", err)
-		return err
+		return fmt.Errorf("pushMarkdownToRepo: %w", err)
 	}
 	repoReq.Header.Set("Authorization", "Bearer "+apiToken)
 
